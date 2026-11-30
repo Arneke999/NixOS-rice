@@ -1,3 +1,15 @@
+// ── Catppuccin Mocha ──────────────────────────────────────────────
+// The ONLY place colours are defined for the bar + popups — everything below
+// references these. Same palette as kitty / swaync / fuzzel / hyprland.lua.
+$rosewater: #f5e0dc; $flamingo: #f2cdcd; $pink:     #f5c2e7; $mauve:    #cba6f7;
+$red:       #f38ba8; $maroon:   #eba0ac; $peach:    #fab387; $yellow:   #f9e2af;
+$green:     #a6e3a1; $teal:     #94e2d5; $sky:      #89dceb; $sapphire: #74c7ec;
+$blue:      #89b4fa; $lavender: #b4befe;
+$text:      #cdd6f4; $subtext1: #bac2de; $subtext0: #a6adc8;
+$overlay2:  #9399b2; $overlay1: #7f849c; $overlay0: #6c7086;
+$surface2:  #585b70; $surface1: #45475a; $surface0: #313244;
+$base:      #1e1e2e; $mantle:   #181825; $crust:    #11111b;
+
 * {
   all: unset;
   font-family: "JetBrainsMono Nerd Font";
@@ -10,8 +22,8 @@
 }
 
 .pill {
-  background-color: #0f0f11;
-  border: 1px solid #1e1e22;
+  background-color: $crust;
+  border: 1px solid $base;
   border-radius: 16px;
   padding: 0 12px;
   margin: 0 4px;
@@ -25,19 +37,19 @@
 .ws-dot {
   font-size: 12px;
   padding: 0 2px;
-  color: #55555b;
+  color: $overlay0;
 }
-.ws-dot.empty   { color: #3a3a40; }
-.ws-dot.focused { color: #f5c2e7; }
+.ws-dot.empty   { color: $surface1; }
+.ws-dot.focused { color: $pink; }
 // A window opened in this (unfocused) workspace — pulse the theme pink a few times.
 .ws-dot.blink   { animation: ws-blink 0.42s ease-in-out 3; }
 @keyframes ws-blink {
-  0%   { color: #f5c2e7; }
-  50%  { color: #3a3a40; }
-  100% { color: #f5c2e7; }
+  0%   { color: $pink; }
+  50%  { color: $surface1; }
+  100% { color: $pink; }
 }
 
-.clock label { color: #f5c2e7; }
+.clock label { color: $pink; }
 
 .metrics label { padding: 0 6px; }
 
@@ -49,14 +61,14 @@
   padding: 2px 5px;
   border-radius: 8px;
 }
-.tray > *:hover { background-color: #1a1a1f; }
+.tray > *:hover { background-color: $base; }
 
 // Tray right-click menu — this is a real GTK menu popped by the SNI item, not an eww
 // widget, so it's styled with GTK menu selectors (nothing else in eww uses `menu`).
 // Rice it to match the popups: near-black surface, pink hover, rounded rows.
 menu {
-  background-color: #0f0f11;
-  border: 1px solid #1e1e22;
+  background-color: $crust;
+  border: 1px solid $base;
   border-radius: 10px;
   padding: 4px;
 }
@@ -64,14 +76,14 @@ menu menuitem {
   border-radius: 6px;
   padding: 5px 12px;
 }
-menu menuitem label { color: #c8c8ce; }
+menu menuitem label { color: $subtext1; }
 menu menuitem:hover,
-menu menuitem:focus            { background-color: #f5c2e7; }
+menu menuitem:focus            { background-color: $pink; }
 menu menuitem:hover label,
-menu menuitem:focus label      { color: #0f0f11; }
-menu menuitem:disabled label   { color: #55555b; }
+menu menuitem:focus label      { color: $crust; }
+menu menuitem:disabled label   { color: $overlay0; }
 menu separator {
-  background-color: #1e1e22;
+  background-color: $base;
   min-height: 1px;
   margin: 4px 2px;
 }
@@ -81,7 +93,9 @@ menu separator {
 // pulse (same reliable technique as .ws-dot.blink) — the glyph breathes between two
 // on-palette Catppuccin tones per condition. Rain/thunder pulse faster + flashier,
 // clear/cloud shimmer slowly. Colours double as an at-a-glance condition cue.
-.weather { color: #cba6f7; }
+.weather { color: $mauve; }
+// The pulse animates the label colour, so the weather glyph and temperature are
+// separate labels: glyph pulses, temperature stays quiet like the other values.
 .weather.clear   { animation: wthr-sun     4s   ease-in-out infinite; }
 .weather.partly  { animation: wthr-sun     4.5s ease-in-out infinite; }
 .weather.cloudy  { animation: wthr-cloud   5s   ease-in-out infinite; }
@@ -93,46 +107,46 @@ menu separator {
 
 // NOTE: grass (eww's SCSS compiler) rejects comma-combined keyframe stops like
 // `0%,100%` — each percentage must be its own block, same as .ws-dot.blink above.
-@keyframes wthr-sun     { 0% { color: #f9e2af; } 50% { color: #fab387; } 100% { color: #f9e2af; } }
-@keyframes wthr-cloud   { 0% { color: #a6adc8; } 50% { color: #7f849c; } 100% { color: #a6adc8; } }
-@keyframes wthr-rain    { 0% { color: #89b4fa; } 50% { color: #74c7ec; } 100% { color: #89b4fa; } }
-@keyframes wthr-snow    { 0% { color: #cdd6f4; } 50% { color: #9399b2; } 100% { color: #cdd6f4; } }
-@keyframes wthr-thunder { 0% { color: #cba6f7; } 50% { color: #f5c2e7; } 100% { color: #cba6f7; } }
+@keyframes wthr-sun     { 0% { color: $yellow; } 50% { color: $peach; } 100% { color: $yellow; } }
+@keyframes wthr-cloud   { 0% { color: $subtext0; } 50% { color: $overlay1; } 100% { color: $subtext0; } }
+@keyframes wthr-rain    { 0% { color: $blue; } 50% { color: $sapphire; } 100% { color: $blue; } }
+@keyframes wthr-snow    { 0% { color: $text; } 50% { color: $overlay2; } 100% { color: $text; } }
+@keyframes wthr-thunder { 0% { color: $mauve; } 50% { color: $pink; } 100% { color: $mauve; } }
 
 // weather popup (forecast)
 .wthr-pop  { min-width: 260px; }
 .wthr-big  { font-size: 46px; }
-.wthr-temp { color: #cdd6f4; font-size: 26px; }
-.wthr-fc   { border-top: 1px solid #1e1e22; padding-top: 10px; }
+.wthr-temp { color: $text; font-size: 26px; }
+.wthr-fc   { border-top: 1px solid $base; padding-top: 10px; }
 .wthr-day  { padding: 4px 8px; border-radius: 10px; }
-.wthr-day:hover { background-color: #17171a; }
+.wthr-day:hover { background-color: $mantle; }
 .wthr-fc-ic { font-size: 22px; }
-.wthr-hilo { color: #cdd6f4; font-size: 12px; }
-.wthr-lo   { color: #8a8a90; font-size: 12px; }
+.wthr-hilo { color: $text; font-size: 12px; }
+.wthr-lo   { color: $overlay1; font-size: 12px; }
 
 // ── now-playing (mpris) ───────────────────────────────────────────
 // Bar module: note glyph (pulses pink while playing) + truncated artist — title.
-.music-ic { color: #cba6f7; font-size: 15px; }
+.music-ic { color: $mauve; font-size: 15px; }
 .music-ic.playing { animation: music-pulse 2s ease-in-out infinite; }
-@keyframes music-pulse { 0% { color: #cba6f7; } 50% { color: #f5c2e7; } 100% { color: #cba6f7; } }
-.music-title { color: #c8c8ce; }
+@keyframes music-pulse { 0% { color: $mauve; } 50% { color: $pink; } 100% { color: $mauve; } }
+.music-title { color: $subtext1; }
 
 // popup: album art + track info, seek bar (reuses the .scale styling), transport.
 .music-pop  { min-width: 300px; }
-.music-t    { color: #f5c2e7; font-size: 15px; }
-.music-time { color: #8a8a90; font-size: 11px; }
-.music-btn  { color: #c8c8ce; font-size: 18px; padding: 4px 8px; border-radius: 8px; }
-.music-btn:hover { background-color: #1a1a1f; color: #f5c2e7; }
-.music-btn.big   { font-size: 24px; color: #f5c2e7; }
+.music-t    { color: $pink; font-size: 15px; }
+.music-time { color: $overlay1; font-size: 11px; }
+.music-btn  { color: $subtext1; font-size: 18px; padding: 4px 8px; border-radius: 8px; }
+.music-btn:hover { background-color: $base; color: $pink; }
+.music-btn.big   { font-size: 24px; color: $pink; }
 
 // ── quick toggles (caffeine / dnd / night light) ──────────────────
 // Icon-only bar buttons in the metrics pill; muted when off, pink when active.
 .qs {
-  color: #8a8a90;
+  color: $overlay1;
   padding: 0 5px;
 }
-.qs:hover { color: #cba6f7; }   // colour-only hover — no backdrop box
-.qs.on    { color: #f5c2e7; }
+.qs:hover { color: $mauve; }   // colour-only hover — no backdrop box
+.qs.on    { color: $pink; }
 
 .ring {
   // Diameter = min(width, height), and height is capped by the bar (:height 46px in
@@ -142,29 +156,49 @@ menu separator {
   min-width: 64px;
   min-height: 64px;
   margin: 0 5px;
-  background-color: #2a2a30;
+  background-color: $surface0;
 }
-.ring.cpu { color: #f5c2e7; }
-.ring.ram { color: #b4befe; }
-.ring.bat { color: #cba6f7; }
-.ring.bat.charging { color: #7fd6a0; }
-.ring.bat.low { color: #f38ba8; }
-.ring-icon { font-size: 13px; color: #8a8a90; }
+.ring.cpu { color: $pink; }
+.ring.ram { color: $lavender; }
+.ring.bat { color: $mauve; }
+.ring.bat.charging { color: $green; }
+.ring.bat.low { color: $red; }
+.ring-icon { font-size: 13px; color: $overlay1; }
 
+// Status items are icon + value. Only the ICON carries colour (mauve, or a state
+// colour); the value is quiet subtext — so colour means "what / what state" and the
+// numbers don't all shout at the same volume.
 .vol,
 .net,
 .bri,
-.bat,
-.date { color: #cba6f7; }
+.bat { color: $mauve; }
+.stat-val { color: $subtext0; }
+// icon + value pair: the pair gets the usual 6px side padding, not each label in it
+.metrics .stat       { padding: 0 6px; }
+.metrics .stat label { padding: 0; }
+// Fixed-width, centred icon slot: Nerd Font glyphs have very different ink widths
+// (the brightness sun / weather cloud are ~1.5× the speaker), so without this the
+// gap to the number varied from ~2px to ~7px.
+.stat-ic { min-width: 16px; }
+.date     { color: $subtext1; }
 
-// Battery is now a plain icon + % label (was a ring): colour signals the state.
-.bat.charging { color: #7fd6a0; }
-.bat.plugged  { color: #cba6f7; }
-.bat.low      { color: #f38ba8; }
+// Battery: colour signals the state (icon only — except low, where the % goes red too).
+.bat.charging { color: $green; }
+.bat.plugged  { color: $mauve; }
+.bat.low      { color: $red; }
+.bat-box.low .stat-val { color: $red; }
 
-.bt { color: #8a8a90; }
-.bt.on { color: #cba6f7; }
-.bt.connected { color: #f5c2e7; }
+// Thin vertical rule between the metrics-pill groups:
+// [tray + rings] | [bri vol wifi bt bat] | [quick toggles] | [weather date]
+.sep {
+  background-color: $surface0;
+  min-width: 1px;
+  margin: 10px 2px;
+}
+
+.bt { color: $overlay1; }
+.bt.on { color: $mauve; }
+.bt.connected { color: $pink; }
 
 // Click-away backdrop behind popups — a real (near-invisible) surface so it
 // still catches pointer events; not fully transparent, which some GTK builds
@@ -172,44 +206,44 @@ menu separator {
 .backdrop { background-color: rgba(0, 0, 0, 0.01); }
 
 tooltip {
-  background-color: #0f0f11;
-  border: 1px solid #1e1e22;
+  background-color: $crust;
+  border: 1px solid $base;
   border-radius: 10px;
 }
 tooltip label {
-  color: #c8c8ce;
+  color: $subtext1;
   padding: 4px 8px;
 }
 
 .cal-pop { padding: 10px; }
 .cal-pop calendar {
-  color: #c8c8ce;
+  color: $subtext1;
   padding: 4px;
 }
-.cal-pop calendar:selected { color: #f5c2e7; }
-.cal-pop calendar.header { color: #f5c2e7; }
+.cal-pop calendar:selected { color: $pink; }
+.cal-pop calendar.header { color: $pink; }
 
 // ── popups (brightness / audio / wifi / bluetooth) ────────────────
 .popup { padding: 14px 16px; }
-.popup-title { color: #f5c2e7; font-size: 13px; }
-.popup-sub   { color: #8a8a90; font-size: 12px; }
-.popup-icon  { color: #cba6f7; font-size: 18px; }
+.popup-title { color: $pink; font-size: 13px; }
+.popup-sub   { color: $overlay1; font-size: 12px; }
+.popup-icon  { color: $mauve; font-size: 18px; }
 .popup-icon-btn { padding: 0 2px; }
-.popup-val   { color: #c8c8ce; font-size: 12px; min-width: 40px; }
+.popup-val   { color: $subtext1; font-size: 12px; min-width: 40px; }
 
 // eww scale (slider) — pink filled track, near-black trough, round knob.
 scale trough {
-  background-color: #2a2a30;
+  background-color: $surface0;
   border-radius: 12px;
   min-height: 6px;
   min-width: 120px;
 }
 scale trough highlight {
-  background-color: #f5c2e7;
+  background-color: $pink;
   border-radius: 12px;
 }
 scale slider {
-  background-color: #c8c8ce;
+  background-color: $subtext1;
   border-radius: 50%;
   min-height: 14px;
   min-width: 14px;
@@ -218,42 +252,42 @@ scale slider {
 
 // on/off pill toggles + list rows + launcher button.
 .toggle { padding: 2px 14px; border-radius: 10px; }
-.toggle.on  { background-color: #f5c2e7; color: #0f0f11; }
-.toggle.off { background-color: #2a2a30; color: #8a8a90; }
+.toggle.on  { background-color: $pink; color: $crust; }
+.toggle.off { background-color: $surface0; color: $overlay1; }
 
 .bt-dev {
   padding: 4px 8px;
   border-radius: 8px;
-  color: #c8c8ce;
+  color: $subtext1;
   background-color: transparent;
 }
-.bt-dev:hover { background-color: #1a1a1f; }
-.bt-dev.connected { color: #f5c2e7; }
-.wifi-lock { color: #6a6a70; font-size: 11px; }   // lock glyph / "pair" hint on a row
-.bt-bat   { color: #a6adc8; font-size: 11px; }   // device battery % in the BT popup
+.bt-dev:hover { background-color: $base; }
+.bt-dev.connected { color: $pink; }
+.wifi-lock { color: $overlay0; font-size: 11px; }   // lock glyph / "pair" hint on a row
+.bt-bat   { color: $subtext0; font-size: 11px; }   // device battery % in the BT popup
 
 .popup-manage {
   padding: 6px;
   border-radius: 10px;
-  background-color: #17171a;
-  color: #c8c8ce;
+  background-color: $mantle;
+  color: $subtext1;
 }
-.popup-manage:hover { background-color: #22222a; }
+.popup-manage:hover { background-color: $surface0; }
 
 // ── on-screen display (volume / brightness) ─────────────────────
 // Same near-black pill as the bar; a pink progress bar instead of a slider (no knob,
 // it's read-only). Fades in/out via Hyprland's global `fade` animation for layers.
 .osd { padding: 12px 20px; }
-.osd-icon { color: #f5c2e7; font-size: 20px; }
-.osd-val  { color: #c8c8ce; font-size: 13px; min-width: 44px; }
+.osd-icon { color: $pink; font-size: 20px; }
+.osd-val  { color: $subtext1; font-size: 13px; min-width: 44px; }
 .osd-bar trough {
-  background-color: #2a2a30;
+  background-color: $surface0;
   border-radius: 12px;
   min-height: 6px;
   min-width: 170px;
 }
 .osd-bar progress {
-  background-color: #f5c2e7;
+  background-color: $pink;
   border-radius: 12px;
   min-height: 6px;
 }

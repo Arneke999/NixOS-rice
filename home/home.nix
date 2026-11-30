@@ -194,6 +194,8 @@ in
     nmap
     ffuf
     gobuster
+    anki
+    ffmpeg
   ];
 
   fonts.fontconfig.enable = true;
@@ -267,6 +269,29 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/dotfiles/gtk/gtk.css";
   xdg.configFile."gtk-4.0/gtk.css".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/dotfiles/gtk/gtk.css";
+
+  # Qt apps (Wireshark, KeePassXC, qBittorrent, …) themed to match the GTK side:
+  # Kvantum style with the official Catppuccin Mocha / pink theme, Papirus icons, the
+  # same fonts as gtk/settings.ini, and file pickers via the xdg portal. Without this
+  # Qt apps fell back to the stock light Fusion look.
+  qt = {
+    enable = true;
+    platformTheme.name = "qtct";
+    style.name = "kvantum";
+    kvantum = {
+      enable = true;
+      themes = [ (pkgs.catppuccin-kvantum.override { accent = "pink"; variant = "mocha"; }) ];
+      settings.General.theme = "catppuccin-mocha-pink";
+    };
+    qt5ctSettings = {
+      Appearance = { style = "kvantum"; icon_theme = "Papirus-Dark"; standard_dialogs = "xdgdesktopportal"; };
+      Fonts = { general = ''"Inter,10"''; fixed = ''"JetBrainsMono Nerd Font,10"''; };
+    };
+    qt6ctSettings = {
+      Appearance = { style = "kvantum"; icon_theme = "Papirus-Dark"; standard_dialogs = "xdgdesktopportal"; };
+      Fonts = { general = ''"Inter,10"''; fixed = ''"JetBrainsMono Nerd Font,10"''; };
+    };
+  };
 
   # uv: always use uv's own downloaded Pythons. Those run through nix-ld, so pip wheels
   # with compiled parts (numpy, pandas, …) find libstdc++/zlib. The Nix python3 on PATH

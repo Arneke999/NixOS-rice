@@ -15,7 +15,7 @@
 
 /* Dim the whole desktop behind the row. */
 window {
-  background-color: rgba(10, 10, 11, 0.85);
+  background-color: rgba(17, 17, 27, 0.85);
 }
 
 /* Compact buttons pushed to the vertical middle with big top/bottom margins (tuned

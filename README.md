@@ -1,7 +1,7 @@
 # lain — NixOS + Hyprland rice
 
 A declarative NixOS desktop built around **Hyprland** and an **eww** bar, themed after
-*Serial Experiments Lain*: near‑black surfaces (`#0f0f11`), **Catppuccin Mocha** text
+*Serial Experiments Lain* in **Catppuccin Mocha**: crust (`#11111b`) surfaces, Mocha text
 colours and a pink accent (`#f5c2e7`). Everything, from the boot splash to the login screen,
 lock screen, bar, terminal and editor, is configured in this repo.
 
@@ -170,6 +170,7 @@ campusroam profile will fail to decrypt.
 | `Super + Space` | Terminal (kitty) |
 | `Alt + Space` | App launcher (fuzzel) |
 | `Super + E` | File manager (yazi in kitty) |
+| `Super + `` ` `` | Scratchpad terminal (floating kitty; show / hide) |
 | `Super + B` | Browser (Brave) |
 | `Super + W` | Wallpaper picker (thumbnails) |
 | `Super + Shift + W` | Random wallpaper |

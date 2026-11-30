@@ -1,9 +1,9 @@
 # yazi — Catppuccin Mocha (pink accent). Matches the rest of the rice.
 # Source: catppuccin/yazi themes/mocha/catppuccin-mocha-pink.toml, with the
-# Catppuccin base #1e1e2e swapped to the rice near-black #0f0f11 so yazi sits on
+# Catppuccin base #1e1e2e swapped to the rice near-black #11111b so yazi sits on
 # the same background as kitty. Static/baked — edit hexes here directly.
 [app]
-overall = { bg = "#0f0f11" }
+overall = { bg = "#11111b" }
 
 [mgr]
 cwd = { fg = "#94e2d5" }
@@ -16,9 +16,9 @@ marker_cut      = { fg = "#f38ba8", bg = "#f38ba8" }
 marker_marked   = { fg = "#94e2d5", bg = "#94e2d5" }
 marker_selected = { fg = "#f5c2e7", bg = "#f5c2e7" }
 
-count_copied   = { fg = "#0f0f11", bg = "#a6e3a1" }
-count_cut      = { fg = "#0f0f11", bg = "#f38ba8" }
-count_selected = { fg = "#0f0f11", bg = "#f5c2e7" }
+count_copied   = { fg = "#11111b", bg = "#a6e3a1" }
+count_cut      = { fg = "#11111b", bg = "#f38ba8" }
+count_selected = { fg = "#11111b", bg = "#f5c2e7" }
 
 border_symbol = "│"
 border_style  = { fg = "#7f849c" }
@@ -26,29 +26,29 @@ border_style  = { fg = "#7f849c" }
 syntect_theme = "~/.config/yazi/Catppuccin-mocha.tmTheme"
 
 [tabs]
-active   = { fg = "#0f0f11", bg = "#cdd6f4", bold = true }
+active   = { fg = "#11111b", bg = "#cdd6f4", bold = true }
 inactive = { fg = "#cdd6f4", bg = "#45475a" }
 
 [mode]
-normal_main = { fg = "#0f0f11", bg = "#f5c2e7", bold = true }
+normal_main = { fg = "#11111b", bg = "#f5c2e7", bold = true }
 normal_alt  = { fg = "#f5c2e7", bg = "#313244"}
 
-select_main = { fg = "#0f0f11", bg = "#a6e3a1", bold = true }
+select_main = { fg = "#11111b", bg = "#a6e3a1", bold = true }
 select_alt  = { fg = "#a6e3a1", bg = "#313244"}
 
-unset_main  = { fg = "#0f0f11", bg = "#f2cdcd", bold = true }
+unset_main  = { fg = "#11111b", bg = "#f2cdcd", bold = true }
 unset_alt   = { fg = "#f2cdcd", bg = "#313244"}
 
 [indicator]
-parent = { fg = "#0f0f11", bg = "#cdd6f4" }
-current = { fg = "#0f0f11", bg = "#f5c2e7" }
-preview = { fg = "#0f0f11", bg = "#cdd6f4" }
+parent = { fg = "#11111b", bg = "#cdd6f4" }
+current = { fg = "#11111b", bg = "#f5c2e7" }
+preview = { fg = "#11111b", bg = "#cdd6f4" }
 
 [status]
 sep_left  = { open = "", close = "" }
 sep_right = { open = "", close = "" }
 
-progress_label  = { fg = "#ffffff", bold = true }
+progress_label  = { fg = "#cdd6f4", bold = true }
 progress_normal = { fg = "#a6e3a1", bg = "#45475a" }
 progress_error  = { fg = "#f9e2af", bg = "#f38ba8" }
 
@@ -325,7 +325,7 @@ files = [
 	{ name = "prettier.config.js", text = "", fg = "#89b4fa" },
 	{ name = "kritarc", text = "", fg = "#cba6f7" },
 	{ name = "kritadisplayrc", text = "", fg = "#cba6f7" },
-	{ name = "mpv.conf", text = "", fg = "#0f0f11" },
+	{ name = "mpv.conf", text = "", fg = "#11111b" },
 	{ name = "kdenlive-layoutsrc", text = "", fg = "#89b4fa" },
 	{ name = "playwright.config.cjs", text = "", fg = "#a6e3a1" },
 	{ name = "tmux.conf", text = "", fg = "#a6e3a1" },

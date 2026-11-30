@@ -10,7 +10,7 @@ emit() {
   focused_ws=$(jq -r '.[] | select(.focused) | .activeWorkspace.id' <<<"$mons")
   hyprctl -j workspaces | jq -c \
     --arg mon "$focused_mon" --argjson fws "${focused_ws:-0}" '
-    [ .[] | select(.monitor == $mon) ]
+    [ .[] | select(.monitor == $mon and .id > 0) ]   # id<0 = special workspaces (scratchpad) — no dot
     | sort_by(.id)
     | map({
         idx: .id,

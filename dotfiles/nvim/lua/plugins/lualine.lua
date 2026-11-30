@@ -9,7 +9,7 @@ return {
       c = { primary = "#f5c2e7", secondary = "#cba6f7", tertiary = "#b4befe",
             on_surface = "#cdd6f4", on_surface_variant = "#a6adc8", outline = "#585b70" }
     end
-    local bg, bg_alt, black = "#0f0f11", "#1e1e22", "#0b0b0d"
+    local bg, bg_alt, black = "#11111b", "#1e1e2e", "#11111b"
 
     local mode = { a = { fg = black, bg = c.primary, gui = "bold" },
                    b = { fg = c.on_surface, bg = bg_alt },

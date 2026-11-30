@@ -18,8 +18,8 @@
 .notification-row .notification-background .notification {
   margin: 6px 8px;
   border-radius: 14px;
-  border: 1px solid #1e1e22;
-  background: #0f0f11;
+  border: 1px solid #1e1e2e;
+  background: rgba(17, 17, 27, 0.90);   /* crust @90% — Hyprland blurs behind it */
 }
 
 .notification-row .notification-background .notification.critical {
@@ -54,27 +54,27 @@
 }
 .notification-row .close-button:hover {
   background: #f5c2e7;
-  color: #0f0f11;
+  color: #11111b;
 }
 
 /* Inline action buttons */
 .notification-action {
-  background: #16161a;
+  background: #181825;
   color: #cdd6f4;
-  border: 1px solid #1e1e22;
+  border: 1px solid #1e1e2e;
   border-radius: 8px;
   margin: 4px;
   padding: 4px 8px;
 }
 .notification-action:hover {
   background: #f5c2e7;
-  color: #0f0f11;
+  color: #11111b;
 }
 
 /* Progress bars (volume/brightness notifications) */
 progressbar, trough {
   border-radius: 8px;
-  background: #1e1e22;
+  background: #1e1e2e;
 }
 progressbar progress {
   border-radius: 8px;
@@ -83,14 +83,14 @@ progressbar progress {
 
 /* ── Control center (notification history panel) ────────────────────────── */
 .control-center {
-  background: #0f0f11;
-  border: 1px solid #1e1e22;
+  background: rgba(17, 17, 27, 0.90);   /* crust @90% — Hyprland blurs behind it */
+  border: 1px solid #1e1e2e;
   border-radius: 16px;
   padding: 12px;
 }
 
 .control-center .notification-row .notification-background .notification {
-  background: #141416;
+  background: #181825;
 }
 
 .widget-title {
@@ -100,15 +100,15 @@ progressbar progress {
   margin: 4px 4px 10px 4px;
 }
 .widget-title > button {
-  background: #16161a;
+  background: #181825;
   color: #cdd6f4;
-  border: 1px solid #1e1e22;
+  border: 1px solid #1e1e2e;
   border-radius: 8px;
   padding: 2px 10px;
 }
 .widget-title > button:hover {
   background: #f5c2e7;
-  color: #0f0f11;
+  color: #11111b;
 }
 
 .widget-dnd {
@@ -117,8 +117,8 @@ progressbar progress {
 }
 .widget-dnd > switch {
   border-radius: 12px;
-  background: #16161a;
-  border: 1px solid #1e1e22;
+  background: #181825;
+  border: 1px solid #1e1e2e;
 }
 .widget-dnd > switch:checked {
   background: #f5c2e7;
@@ -134,33 +134,33 @@ progressbar progress {
   margin: 8px 4px;
 }
 .widget-buttons-grid > flowbox > flowboxchild > button {
-  background: #16161a;
+  background: #181825;
   color: #a6adc8;
-  border: 1px solid #1e1e22;
+  border: 1px solid #1e1e2e;
   border-radius: 12px;
   margin: 4px;
   padding: 10px;
   font-size: 16px;
 }
 .widget-buttons-grid > flowbox > flowboxchild > button:hover {
-  background: #1e1e22;
+  background: #1e1e2e;
 }
 .widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
   background: #f5c2e7;
-  color: #0f0f11;
+  color: #11111b;
 }
 
 /* ── Sliders (volume + brightness) ──────────────────────────────────────── */
 .widget-volume, .widget-backlight {
-  background: #141416;
-  border: 1px solid #1e1e22;
+  background: #181825;
+  border: 1px solid #1e1e2e;
   border-radius: 12px;
   padding: 8px 12px;
   margin: 8px 4px;
   color: #cdd6f4;
 }
 .widget-volume trough, .widget-backlight trough {
-  background: #1e1e22;
+  background: #1e1e2e;
   border-radius: 12px;
   min-height: 8px;
 }
@@ -178,8 +178,8 @@ progressbar progress {
 
 /* ── Media player ───────────────────────────────────────────────────────── */
 .widget-mpris {
-  background: #141416;
-  border: 1px solid #1e1e22;
+  background: #181825;
+  border: 1px solid #1e1e2e;
   border-radius: 12px;
   margin: 8px 4px;
   padding: 8px;

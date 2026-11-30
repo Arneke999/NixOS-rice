@@ -23,19 +23,19 @@ function M.apply()
     }
   end
 
-  -- Pinned near-black surfaces (match kitty #0f0f11).
-  local bg      = "#0f0f11"
-  local bg_dark = "#0b0b0d"
-  local bg_alt  = "#141416"
-  local bg_sel  = "#1e1e22"
-  local border  = "#26262c"
+  -- Pinned near-black surfaces (match kitty #11111b).
+  local bg      = "#11111b"
+  local bg_dark = "#11111b"
+  local bg_alt  = "#181825"
+  local bg_sel  = "#1e1e2e"
+  local border  = "#313244"
 
   -- Semantic (diff/diagnostic) colours: wallpaper-driven by default.
   local ok_c, warn_c, err_c = c.tertiary, c.secondary, c.error
   local add_c, chg_c, del_c = c.secondary, c.tertiary, c.error
   if semantic then
-    ok_c, warn_c, err_c = "#98c379", "#e5c07b", "#e06c75"
-    add_c, chg_c, del_c = "#98c379", "#e5c07b", "#e06c75"
+    ok_c, warn_c, err_c = "#a6e3a1", "#f9e2af", "#f38ba8"
+    add_c, chg_c, del_c = "#a6e3a1", "#f9e2af", "#f38ba8"
   end
 
   vim.o.background = "dark"
@@ -66,8 +66,8 @@ function M.apply()
     WinSeparator = { fg = border },
     VertSplit    = { fg = border },
     Folded       = { fg = c.outline, bg = bg_alt },
-    NonText      = { fg = "#3a3a40" },
-    Whitespace   = { fg = "#2a2a30" },
+    NonText      = { fg = "#45475a" },
+    Whitespace   = { fg = "#313244" },
     EndOfBuffer  = { fg = bg },
     Directory    = { fg = c.primary },
     Title        = { fg = c.primary, bold = true },

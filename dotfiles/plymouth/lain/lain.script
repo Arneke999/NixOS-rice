@@ -5,9 +5,9 @@
 #
 # The accent pink is Catppuccin Mocha pink (#f5c2e7), matching the rest of the rice.
 
-# --- near-black background (#0a0a0b) ---
-Window.SetBackgroundTopColor(0.039, 0.039, 0.043);
-Window.SetBackgroundBottomColor(0.039, 0.039, 0.043);
+# --- near-black background (#11111b) ---
+Window.SetBackgroundTopColor(0.067, 0.067, 0.106);
+Window.SetBackgroundBottomColor(0.067, 0.067, 0.106);
 
 # pink = #f5c2e7 (Catppuccin Mocha pink)
 pink_r = 0.961;

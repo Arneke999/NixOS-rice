@@ -55,9 +55,9 @@ function M.setup()
     c = { error = "#f38ba8", secondary = "#cba6f7", tertiary = "#b4befe", on_surface_variant = "#a6adc8" }
   end
   local hl = function(g, s) vim.api.nvim_set_hl(0, g, s) end
-  -- Subtle whole-line washes over the near-black base (#0f0f11).
-  hl("ErrorLensErrorLine", { bg = "#241519" })
-  hl("ErrorLensWarnLine",  { bg = "#231f14" })
+  -- Subtle whole-line washes over the near-black base (#11111b).
+  hl("ErrorLensErrorLine", { bg = "#281d29" })
+  hl("ErrorLensWarnLine",  { bg = "#242031" })
   -- Inline message: severity colour + italic, no bg (sits on the line wash).
   hl("DiagnosticVirtualTextError", { fg = c.error,              italic = true })
   hl("DiagnosticVirtualTextWarn",  { fg = c.secondary,          italic = true })

@@ -24,17 +24,17 @@ let
       HideVirtualKeyboard = true;
       PasswordFocus = true;
       # Near-black surfaces.
-      BackgroundColor = "#0a0a0b";
-      FormBackgroundColor = "#0f0f11";
-      DimBackgroundColor = "#0a0a0b";
+      BackgroundColor = "#11111b";
+      FormBackgroundColor = "#11111b";
+      DimBackgroundColor = "#11111b";
       # Text.
       HeaderTextColor = "#cdd6f4";
       DateTextColor = "#a6adc8";
       TimeTextColor = "#cdd6f4";
       PlaceholderTextColor = "#a6adc8";
       # Input fields (pink icons).
-      LoginFieldBackgroundColor = "#17171a";
-      PasswordFieldBackgroundColor = "#17171a";
+      LoginFieldBackgroundColor = "#181825";
+      PasswordFieldBackgroundColor = "#181825";
       LoginFieldTextColor = "#cdd6f4";
       PasswordFieldTextColor = "#cdd6f4";
       UserIconColor = "#f5c2e7";
@@ -43,13 +43,13 @@ let
       HoverPasswordIconColor = "#f5e0dc";
       # Login button = pink; power icons muted.
       LoginButtonBackgroundColor = "#f5c2e7";
-      LoginButtonTextColor = "#0f0f11";
+      LoginButtonTextColor = "#11111b";
       SystemButtonsIconsColor = "#a6adc8";
       # Highlights + dropdowns (session / user pickers).
-      HighlightTextColor = "#0f0f11";
+      HighlightTextColor = "#11111b";
       HighlightBackgroundColor = "#f5c2e7";
       HighlightBorderColor = "#f5c2e7";
-      DropdownBackgroundColor = "#0f0f11";
+      DropdownBackgroundColor = "#11111b";
       DropdownTextColor = "#cdd6f4";
       DropdownSelectedBackgroundColor = "#f5c2e7";
       WarningColor = "#f38ba8";
@@ -81,8 +81,19 @@ in
     enable = true;
     efiSupport = true;
     device = "nodev";
-    useOSProber = true;
+    # os-prober is off: Arch shares this ESP as its /boot, so os-prober read NixOS's own
+    # grub.cfg there and produced an "Arch Linux" entry that actually booted NixOS.
+    useOSProber = false;
     configurationLimit = 15;   # boot menu + kernels copied to /boot: newest 15 only
+    # Arch's kernel/initramfs live at the root of the shared ESP (0313-0EA2);
+    # its root filesystem is nvme0n1p2.
+    extraEntries = ''
+      menuentry "Arch Linux" --class arch {
+        search --no-floppy --fs-uuid --set=root 0313-0EA2
+        linux /vmlinuz-linux root=UUID=2e6991d6-e7fd-4766-802c-cf1e9744fac3 rw
+        initrd /intel-ucode.img /initramfs-linux.img
+      }
+    '';
     };
 
   # Boot splash: the Lain theme (near-black + pink wired motif). Texture is kept

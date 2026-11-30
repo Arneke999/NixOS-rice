@@ -69,6 +69,13 @@
     (circular-progress :class "ring ${cls}" :value value :thickness 4 :start-at 75 :clockwise true
       (label :class "ring-icon" :text icon))))
 
+;; Icon + value pair for the status items: the icon takes the item's colour class
+;; (mauve / state colour), the value is muted subtext. Empty value → icon only.
+(defwidget stat [cls icon value]
+  (box :class "stat" :space-evenly false :spacing 5
+    (label :class "stat-ic ${cls}" :text icon)
+    (label :class "stat-val" :visible {value != ""} :text value)))
+
 (defwidget metrics []
   (box :class "pill metrics" :space-evenly false :spacing 8
     ;; System tray at the LEFT end of the metrics pill (left of CPU/RAM) so the icons
@@ -79,22 +86,24 @@
     (ring :value {EWW_CPU.avg}            :cls "cpu" :icon "" :name "CPU")
     (ring :value {EWW_RAM.used_mem_perc}  :cls "ram" :icon "" :name "RAM")
 
+    (box :class "sep")
+
     ;; Brightness — click opens the slider popup, scroll nudges it (instant update).
     (eventbox :class "bri-box" :visible {brightness.present}
               :onclick "~/nix-config/dotfiles/eww/scripts/pop.sh pop-brightness"
               :onscroll "~/nix-config/dotfiles/eww/scripts/bri-ctl.sh {}"
-      (label :class "bri" :text "󰃟 ${brightness.value}%"))
+      (stat :cls "bri" :icon "󰃟" :value "${brightness.value}%"))
 
     ;; Volume — click opens the popup, middle-click mutes, scroll changes it.
     (eventbox :class "vol-box"
               :onclick "~/nix-config/dotfiles/eww/scripts/audio-open.sh"
               :onmiddleclick "~/nix-config/dotfiles/eww/scripts/vol-ctl.sh mute"
               :onscroll "~/nix-config/dotfiles/eww/scripts/vol-ctl.sh {}"
-      (label :class "vol"
-        :text {volume.muted ? "󰝟" :
-               volume.value < 34 ? "󰕿 ${volume.value}%" :
-               volume.value < 67 ? "󰖀 ${volume.value}%" :
-                                   "󰕾 ${volume.value}%"}))
+      (stat :cls "vol"
+            :icon {volume.muted ? "󰝟" :
+                   volume.value < 34 ? "󰕿" :
+                   volume.value < 67 ? "󰖀" : "󰕾"}
+            :value {volume.muted ? "" : "${volume.value}%"}))
 
     ;; Wi-Fi — click opens the popup (refreshes the network list first).
     (eventbox :class "net-box" :onclick "~/nix-config/dotfiles/eww/scripts/wifi-open.sh"
@@ -109,12 +118,15 @@
              :text {bluetooth.connected ? "󰂱" : bluetooth.powered ? "󰂯" : "󰂲"}))
 
     ;; Battery — clear icon + %, glyph reflects level, colour reflects charge state.
-    (box :class "bat-box" :visible {battery.present}
+    (box :class {!battery.charging && !battery.plugged && battery.capacity <= 15 ? "bat-box low" : "bat-box"}
+         :visible {battery.present}
          :tooltip "battery  ${battery.capacity}%  ·  ${battery.status}${battery.time != "" ? "  ·  " + battery.time : ""}"
-      (label :class {battery.charging ? "bat charging" :
-                     battery.plugged  ? "bat plugged" :
-                     battery.capacity <= 15 ? "bat low" : "bat"}
-             :text "${battery.icon} ${battery.capacity}%"))
+      (stat :cls {battery.charging ? "bat charging" :
+                  battery.plugged  ? "bat plugged" :
+                  battery.capacity <= 15 ? "bat low" : "bat"}
+            :icon {battery.icon} :value "${battery.capacity}%"))
+
+    (box :class "sep")
 
     ;; Quick toggles — caffeine (keep-awake), do-not-disturb, night light. Icon-only;
     ;; lit pink when active, muted when off.
@@ -128,12 +140,14 @@
             :onclick "~/nix-config/dotfiles/eww/scripts/nightlight.sh toggle"
       (label :text {nightlight ? "󰽥" : "󰃞"}))
 
+    (box :class "sep")
+
     ;; Weather — animated condition glyph + temp; click opens the forecast popup.
     ;; Hidden until the first successful fetch so no placeholder flashes at login.
     (eventbox :class "wthr-box" :visible {weather.ok}
               :onclick "~/nix-config/dotfiles/eww/scripts/pop.sh pop-weather"
-      (label :class "weather ${weather.class}" :text "${weather.icon} ${weather.temp}°"
-             :tooltip "${weather.city} · ${weather.desc}"))
+              :tooltip "${weather.city} · ${weather.desc}"
+      (stat :cls "weather ${weather.class}" :icon {weather.icon} :value "${weather.temp}°"))
 
     (eventbox :class "date-box" :onclick "~/nix-config/dotfiles/eww/scripts/pop.sh calendar"
       (label :class "date" :text date_str))))

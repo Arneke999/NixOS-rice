@@ -93,10 +93,11 @@ hl.config({
         gaps_in     = 4,   -- between windows (tightened — 8+8 felt too airy)
         gaps_out    = 8,   -- screen edges
         border_size = 2,   -- was niri focus-ring width 2
-        -- Active border = Catppuccin pink; inactive is a muted grey.
+        -- Active border = Catppuccin pink → mauve gradient (softer than a solid pink
+        -- frame); inactive = Mocha surface1.
         col = {
-            active_border   = "rgb(f5c2e7)",
-            inactive_border = "rgb(505050)",
+            active_border   = { colors = { "rgb(f5c2e7)", "rgb(cba6f7)" }, angle = 45 },
+            inactive_border = "rgb(45475a)",
         },
         layout           = "dwindle",
         resize_on_border = true,
@@ -104,9 +105,22 @@ hl.config({
 
     decoration = {
         rounding = 8,      -- was niri geometry-corner-radius 8
-        -- Flat, disciplined desktop — no blur, no shadow (texture lives on hyprlock).
-        blur   = { enabled = false },
+        -- Still flat (no shadow), but a light blur behind translucent surfaces so
+        -- kitty's 0.90 opacity reads as frosted glass instead of wallpaper noise.
+        -- Only affects things that are actually see-through: kitty, plus the layer
+        -- rules below (fuzzel, swaync, wlogout). Opaque windows are untouched.
+        blur = {
+            enabled           = true,
+            size              = 5,
+            passes            = 2,
+            new_optimizations = true,
+            xray              = false,
+        },
         shadow = { enabled = false },
+        -- Gently dim unfocused windows so focus is obvious without relying on the
+        -- border alone. Kept very low — just enough to read, not a spotlight.
+        dim_inactive = true,
+        dim_strength = 0.05,
     },
 
     dwindle = {
@@ -120,7 +134,7 @@ hl.config({
         -- The frame Hyprland shows before awww paints the wallpaper — pin it to the rice
         -- near-black so the SDDM→desktop handoff stays dark end-to-end (no black flash of
         -- Hyprland's default) instead of popping from black to wallpaper.
-        background_color = "rgb(0f0f11)",
+        background_color = "rgb(11111b)",
     },
 
     animations = {
@@ -148,7 +162,10 @@ hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2.6, bezier = "butt
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 3.0, bezier = "smoothIO" })
 hl.animation({ leaf = "fade",        enabled = true, speed = 2.6, bezier = "gentle" })
 hl.animation({ leaf = "border",      enabled = true, speed = 5.0, bezier = "gentle" })
-hl.animation({ leaf = "workspaces",  enabled = true, speed = 3.6, bezier = "butter",   style = "slide" })
+-- slidefade: workspaces slide only 20% of the way while cross-fading — softer than a
+-- full-width slide. The scratchpad (special workspace) drops in vertically instead.
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 3.6, bezier = "butter", style = "slidefade 20%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3.2, bezier = "butter", style = "slidefadevert 20%" })
 
 -- ── Window rules ─────────────────────────────────────────────────────────────
 -- Firefox picture-in-picture floats (both host + flatpak Firefox).
@@ -157,6 +174,54 @@ hl.window_rule({
     match = { title = "^(Picture-in-Picture)$" },
     float = true,
 })
+
+-- File pickers / save dialogs float centred instead of being tiled into a split
+-- (GTK in-process dialogs AND the xdg-desktop-portal picker used by Flatpaks/Brave).
+hl.window_rule({
+    name   = "dialog-float",
+    match  = { title = "^(Open File|Open Files|Open Folder|Select Folder|Choose Files?|Select a File|File Upload|Save As|Save File|Export|Import)(.*)$" },
+    float  = true,
+    center = true,
+})
+hl.window_rule({
+    name   = "portal-float",
+    match  = { class = "^(xdg-desktop-portal-gtk)$" },
+    float  = true,
+    center = true,
+})
+
+-- Small utility apps: float at a comfortable centred size rather than tiling.
+-- (.blueman-manager-wrapped = blueman's class on NixOS, from the wrapper script.)
+hl.window_rule({
+    name   = "utility-float",
+    match  = { class = "^(Bitwarden|org.pulseaudio.pavucontrol|pavucontrol|\\.?blueman-manager(-wrapped)?|nm-connection-editor)$" },
+    float  = true,
+    size   = "monitor_w*0.5 monitor_h*0.6",
+    center = true,
+})
+
+-- Scratchpad terminal (Super+`): a floating kitty living on the special workspace
+-- "scratch". The bind below launches it on first use and toggles it after that.
+hl.window_rule({
+    name      = "scratchpad",
+    match     = { class = "^(scratchpad)$" },
+    float     = true,
+    size      = "monitor_w*0.6 monitor_h*0.6",
+    center    = true,
+    workspace = "special:scratch",
+})
+
+-- ── Layer rules ──────────────────────────────────────────────────────────────
+-- Frosted blur behind the translucent overlays. ignore_alpha skips the fully
+-- transparent margins around them so only the actual panel gets blurred.
+for _, ns in ipairs({ "launcher", "swaync-control-center", "swaync-notification-window", "logout_dialog" }) do
+    hl.layer_rule({
+        name         = "blur-" .. ns,
+        match        = { namespace = "^(" .. ns .. ")$" },
+        blur         = true,
+        ignore_alpha = 0.3,
+    })
+end
 
 -- ── Binds ────────────────────────────────────────────────────────────────────
 -- "Mod" was niri's Super; here mod = SUPER. Layout is dynamic tiling now, so the
@@ -173,6 +238,17 @@ local function exec(cmd) return hl.dsp.exec_cmd(cmd) end
 
 -- Apps.
 hl.bind(mod .. " + Space",     exec("kitty"))
+-- Scratchpad terminal: show/hide a floating kitty over whatever you're doing. First
+-- press launches it (the "scratchpad" window rule sends it to special:scratch and
+-- opens that); after that it just toggles. Exiting the shell closes it; the next
+-- press starts a fresh one.
+hl.bind(mod .. " + grave", function()
+    if #hl.get_windows({ class = "scratchpad" }) == 0 then
+        hl.exec_cmd("kitty --class scratchpad")
+    else
+        hl.dispatch(hl.dsp.workspace.toggle_special("scratch"))
+    end
+end)
 hl.bind(mod .. " + E",         exec("kitty -e yazi"))   -- file manager (yazi TUI) in a kitty window
 hl.bind("ALT + Space",         exec("fuzzel"))
 hl.bind(mod .. " + B",         exec("brave"))
