@@ -300,6 +300,14 @@ in
     '')
   ];
 
+  # KDE Connect (phone <-> laptop: notifications, clipboard, file share, media
+  # control, remote input). Installs kdeconnect-kde and opens TCP+UDP 1714-1764 in
+  # the firewall for discovery/transfers. The daemon + tray indicator are started
+  # per-session by services.kdeconnect in home.nix. Pairing must be accepted on both
+  # ends and traffic is TLS, but note the ports are open on every network (incl.
+  # campusroam), so other devices there can SEE this laptop and send pair requests.
+  programs.kdeconnect.enable = true;
+
   # Zsh as the login shell (adds it to /etc/shells, sets up /etc/zshrc).
   # The actual interactive config is the raw ~/.zshrc symlinked by Home Manager.
   programs.zsh.enable = true;

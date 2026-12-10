@@ -111,6 +111,20 @@ in
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.05";   # <-- match system.stateVersion in configuration.nix
+
+  # GitHub token for Nix, so `nix flake update` isn't hit by GitHub's anonymous API
+  # rate limit (60 requests/hour per IP: "HTTP error 403 … rate limit exceeded").
+  # The token is NOT in this repo or the Nix store (both readable by anyone): it lives
+  # in ~/.config/nix/access-tokens.conf (chmod 600), one line:
+  #   access-tokens = github.com=<token>
+  # Recreate it with:
+  #   (umask 077; echo "access-tokens = github.com=$(gh auth token)" > ~/.config/nix/access-tokens.conf)
+  # `!include` skips a missing file, so a fresh install still builds. Only read by Nix
+  # run as you: use `nix flake update`, not `sudo nix flake update`.
+  nix.extraOptions = ''
+    !include ${config.xdg.configHome}/nix/access-tokens.conf
+  '';
+
   home.packages = with pkgs; [
     github-cli
     kitty
@@ -196,6 +210,8 @@ in
     gobuster
     anki
     ffmpeg
+    exiftool
+    libreoffice
   ];
 
   fonts.fontconfig.enable = true;
@@ -216,6 +232,14 @@ in
       Wants = [ "graphical-session-pre.target" ];
       After = [ "graphical-session-pre.target" ];
     };
+  };
+
+  # KDE Connect daemon + tray indicator (shows in the eww systray), as user services
+  # on graphical-session.target, which hyprland-session.target above pulls in.
+  # Firewall ports + system package: programs.kdeconnect in configuration.nix.
+  services.kdeconnect = {
+    enable = true;
+    indicator = true;
   };
 
   home.sessionVariables = {
